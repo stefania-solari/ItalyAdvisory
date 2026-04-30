@@ -1,0 +1,32 @@
+/* ─────────────────────────────────────────────
+   IPA — Design tokens
+   Cinematic + institutional trust palette
+   ───────────────────────────────────────────── */
+:root {
+  /* Surfaces */
+  --p:      #F6F2EB;   /* parchment — primary surface */
+  --p2:     #EEE9DF;   /* parchment dark */
+  --w:      #FFFFFF;
+
+  /* Text */
+  --ink:    #1B1914;   /* primary text */
+  --sl:     #6E6A63;   /* secondary text — 5.38:1 on white (WCAG AA ✓) */
+  --sl2:    #767270;   /* tertiary text — 4.6:1 on white (WCAG AA ✓) */
+
+  /* Structural */
+  --rule:   #E3DDD4;
+
+  /* Brand */
+  --navy:   #1A2B3C;   /* trust anchor — 14.44:1 on white (WCAG AAA ✓) */
+  --navy2:  #243447;
+  --bronze: #7A6330;   /* 5.2:1 on white (WCAG AA ✓) */
+  --bronze2:#B89560;   /* 5.16:1 on navy (WCAG AA ✓) */
+
+  /* Typography */
+  --serif:  'Cormorant Garamond', Georgia, serif;
+  --sans:   'Inter', system-ui, sans-serif;
+
+  /* Motion */
+  --ease:   cubic-bezier(.16, 1, .3, 1);
+  --ease2:  cubic-bezier(.4, 0, .2, 1);
+}
