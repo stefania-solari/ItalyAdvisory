@@ -24,11 +24,15 @@ defineProps({
 
 <style scoped>
 .pcol {
-  padding: 44px 36px; border-right: 1px solid var(--rule);
+  padding: 32px 24px;
+  border-right: none;
   border-bottom: 1px solid var(--rule);
   display: flex; flex-direction: column; background: var(--w);
 }
+@media (min-width: 640px) { .pcol { padding: 40px 32px; border-right: 1px solid var(--rule); } }
+@media (min-width: 1024px) { .pcol { padding: 44px 36px; } }
 .pcol:last-child { border-right: none; }
+@media (max-width: 639px) { .pcol { border-right: none !important; } }
 .pcol.hi { background: var(--navy); }
 
 .pc-tier { font-family: var(--sans); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--sl2); font-weight: 400; display: block; margin-bottom: 11px; }

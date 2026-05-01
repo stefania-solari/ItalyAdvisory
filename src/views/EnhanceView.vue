@@ -68,13 +68,7 @@ const paths = [
 </script>
 
 <style scoped>
-.sh { font-family: var(--serif); font-size: clamp(32px,3.5vw,48px); font-weight: 300; line-height: 1.06; color: var(--ink); letter-spacing: -.008em; }
+/* opts-grid, ocard, oc-* are in global.css */
+.sh { font-family: var(--serif); font-size: clamp(28px,3.5vw,48px); font-weight: 300; line-height: 1.06; color: var(--ink); letter-spacing: -.008em; }
 .sh em { font-style: italic; }
-.opts-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
-.ocard { background: var(--w); padding: 40px 34px; transition: background .25s; }
-.ocard:hover { background: var(--p); }
-.oc-n { font-family: var(--sans); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--sl2); font-weight: 300; display: block; margin-bottom: 13px; }
-.oc-title { font-family: var(--serif); font-size: 20px; font-weight: 400; color: var(--ink); margin-bottom: 8px; }
-.oc-desc { font-family: var(--sans); font-size: 12px; color: var(--sl); line-height: 1.65; font-weight: 300; }
-.oc-price { font-family: var(--sans); font-size: 11px; letter-spacing: .1em; color: var(--bronze); font-weight: 500; margin-top: 14px; display: block; text-transform: uppercase; }
 </style>

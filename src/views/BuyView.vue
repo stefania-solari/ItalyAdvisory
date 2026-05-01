@@ -1,15 +1,11 @@
 <template>
   <PageHero
-    tag="Track 01 — Foreign Buyer"
-    title="Buy in"
-    title-em="Italy"
+    tag="Track 01 — Foreign Buyer" title="Buy in" title-em="Italy"
     body="Strategic advisory for international buyers who need clarity on region, process and budget before the search begins."
-    cta="Start Buyer Assessment"
-    cta-route="/assessment"
-    secondary-label="See pricing for this track"
-    secondary-route="/pricing?track=buy"
+    cta="Start Buyer Assessment" cta-route="/assessment"
+    secondary-label="See pricing for this track" secondary-route="/pricing?track=buy"
     img="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200&q=85"
-    img-alt="Villa e vigneti nelle colline toscane con cipressi, Toscana, Italia"
+    img-alt="Villa e vigneti nelle colline toscane con cipressi, Toscana"
   />
 
   <div class="c-break reveal">
@@ -17,21 +13,20 @@
     <div class="cb-tint"></div>
     <div class="cb-content">
       <span class="kicker" style="color:var(--bronze2)">The challenge</span>
-      <p class="cb-text" style="margin-top:14px">Most buyers fall in love with a view<br>before understanding <em>the market.</em></p>
+      <p class="cb-text" style="margin-top:12px">Most buyers fall in love with a view<br>before understanding <em>the market.</em></p>
     </div>
   </div>
 
-  <!-- Regions -->
   <section aria-labelledby="regions-heading">
     <div class="regions-head reveal">
       <div>
         <span class="kicker">Location intelligence</span>
         <h2 id="regions-heading" class="sh" style="margin-top:12px">Italy is not one market.<br><em>It is hundreds.</em></h2>
       </div>
-      <p class="body-s">Each micro-location operates under different price dynamics, bureaucratic frameworks and investment logic. Choosing right requires analysis — not just attraction.</p>
+      <p class="body-s">Each micro-location operates under different price dynamics, bureaucratic frameworks and investment logic.</p>
     </div>
     <div class="regions">
-      <div class="rrow reveal" v-for="(r, i) in regions" :key="r.name" :class="{ rev: i % 2 !== 0 }">
+      <div class="rrow reveal" v-for="(r, i) in regions" :key="r.name">
         <div class="rr-img">
           <img :src="r.img" :alt="r.alt" loading="lazy">
         </div>
@@ -54,7 +49,6 @@
       <div class="cta-btns"><RouterLink to="/assessment" class="btn-solid-w">Start Buyer Assessment</RouterLink></div>
     </div>
   </div>
-
   <SiteFooter />
 </template>
 
@@ -63,9 +57,7 @@ import { RouterLink } from 'vue-router'
 import { useParallax, useReveal } from '../composables/useParallax.js'
 import PageHero from '../components/PageHero.vue'
 import SiteFooter from '../components/SiteFooter.vue'
-
 useParallax(); useReveal()
-
 const regions = [
   { name: 'Toscana', budget: 'EUR 300k – 2M+', img: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=900&q=80', alt: 'Paesaggio toscano con vigneti e villa in pietra', note: 'The most established market for foreign buyers. Premium lifestyle, strong values, high demand. Careful micro-location selection essential.' },
   { name: 'Puglia', budget: 'EUR 150k – 800k', img: 'https://images.unsplash.com/photo-1505944270255-72b8c68c6a70?w=900&q=80', alt: 'Trulli e masserie in pietra nella campagna pugliese', note: 'High growth potential. Trulli, masserie, coastal properties. Strong short-term rental yields. Still underpriced relative to comparable Mediterranean markets.' },
@@ -76,21 +68,32 @@ const regions = [
 
 <style scoped>
 .regions-head {
-  padding: 72px 48px 48px;
+  padding: 48px 20px 32px;
   background: var(--p); border-bottom: 1px solid var(--rule);
-  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end;
+  display: flex; flex-direction: column; gap: 20px;
 }
-.sh { font-family: var(--serif); font-size: clamp(32px,3.5vw,48px); font-weight: 300; line-height: 1.06; color: var(--ink); letter-spacing: -.008em; }
+@media (min-width: 768px) {
+  .regions-head { padding: 64px 32px 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; }
+}
+@media (min-width: 1024px) { .regions-head { padding: 72px 48px 48px; gap: 80px; } }
+.sh { font-family: var(--serif); font-size: clamp(28px,3.5vw,48px); font-weight: 300; line-height: 1.06; color: var(--ink); letter-spacing: -.008em; }
 .sh em { font-style: italic; }
 
 .regions { display: flex; flex-direction: column; }
+
+/* Mobile: image top, text below */
 .rrow {
-  display: grid; grid-template-columns: 1fr 1fr;
-  min-height: 50vh; border-bottom: 1px solid var(--rule);
+  display: flex; flex-direction: column;
+  border-bottom: 1px solid var(--rule);
 }
-.rrow.rev { direction: rtl; }
-.rrow.rev > * { direction: ltr; }
-.rr-img { position: relative; overflow: hidden; }
+/* Tablet+: side by side, alternating */
+@media (min-width: 768px) {
+  .rrow { display: grid; grid-template-columns: 1fr 1fr; min-height: 44vh; }
+  .rrow:nth-child(even) .rr-img { order: 1; }
+  .rrow:nth-child(even) .rr-text { border-left: none; border-right: 1px solid var(--rule); }
+}
+.rr-img { width: 100%; height: 56vw; max-height: 320px; overflow: hidden; }
+@media (min-width: 768px) { .rr-img { height: auto; max-height: none; } }
 .rr-img img {
   width: 100%; height: 100%; object-fit: cover;
   filter: brightness(.42) saturate(.52);
@@ -98,12 +101,13 @@ const regions = [
 }
 .rrow:hover .rr-img img { filter: brightness(.3); transform: scale(1); }
 .rr-text {
-  padding: 56px 60px; display: flex; flex-direction: column; justify-content: center;
-  background: var(--w); border-left: 1px solid var(--rule);
+  padding: 28px 20px; display: flex; flex-direction: column; justify-content: center;
+  background: var(--w);
 }
-.rrow.rev .rr-text { border-left: none; border-right: 1px solid var(--rule); }
-.rr-idx { font-family: var(--sans); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--sl2); display: block; margin-bottom: 14px; font-weight: 300; }
-.rr-name { font-family: var(--serif); font-size: 44px; font-weight: 300; color: var(--ink); line-height: 1; margin-bottom: 8px; letter-spacing: -.01em; }
-.rr-budget { font-family: var(--sans); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--bronze); font-weight: 500; margin-bottom: 14px; display: block; }
-.rr-note { font-family: var(--sans); font-size: 12px; color: var(--sl); line-height: 1.68; font-weight: 300; max-width: 340px; }
+@media (min-width: 768px) { .rr-text { padding: 40px 44px; border-left: 1px solid var(--rule); } }
+@media (min-width: 1024px) { .rr-text { padding: 56px 60px; } }
+.rr-idx { font-family: var(--sans); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--sl2); display: block; margin-bottom: 12px; font-weight: 300; }
+.rr-name { font-family: var(--serif); font-size: clamp(28px,3.5vw,44px); font-weight: 300; color: var(--ink); line-height: 1; margin-bottom: 8px; }
+.rr-budget { font-family: var(--sans); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--bronze); font-weight: 500; margin-bottom: 12px; display: block; }
+.rr-note { font-family: var(--sans); font-size: 12px; color: var(--sl); line-height: 1.68; font-weight: 300; }
 </style>

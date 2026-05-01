@@ -110,24 +110,35 @@ const enhancePrices = [
 </script>
 
 <style scoped>
-.pricing-hero { padding: 88px 48px 64px; border-bottom: 1px solid var(--rule); background: var(--p); }
-.pricing-header-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; margin-top: 12px; }
-.sh { font-family: var(--serif); font-size: clamp(32px,4vw,50px); font-weight: 300; line-height: 1.06; color: var(--ink); letter-spacing: -.008em; }
+.pricing-hero { padding: 48px 20px 36px; border-bottom: 1px solid var(--rule); background: var(--p); }
+@media (min-width: 768px) { .pricing-hero { padding: 64px 32px 48px; } }
+@media (min-width: 1024px) { .pricing-hero { padding: 88px 48px 64px; } }
+.pricing-header-grid {
+  display: flex; flex-direction: column; gap: 20px; margin-top: 12px;
+}
+@media (min-width: 768px) { .pricing-header-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; } }
+@media (min-width: 1024px) { .pricing-header-grid { gap: 80px; } }
+.sh { font-family: var(--serif); font-size: clamp(26px,4vw,50px); font-weight: 300; line-height: 1.06; color: var(--ink); letter-spacing: -.008em; }
 .sh em { font-style: italic; }
 
 .pricing-filter {
   display: flex; border-bottom: 1px solid var(--rule); background: var(--w);
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
 }
 .pf-btn {
-  font-family: var(--sans); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
-  padding: 0 26px; height: 44px; display: flex; align-items: center;
+  font-family: var(--sans); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  padding: 0 16px; height: 44px; display: flex; align-items: center; flex-shrink: 0;
   color: var(--sl2); cursor: pointer; border: none; background: transparent;
-  border-bottom: 2px solid transparent; transition: all .25s; font-weight: 400;
+  border-bottom: 2px solid transparent; transition: all .25s; font-weight: 400; min-width: 44px;
 }
+@media (min-width: 768px) { .pf-btn { padding: 0 26px; } }
 .pf-btn:hover { color: var(--ink); }
 .pf-btn.on { color: var(--ink); font-weight: 500; border-bottom-color: var(--navy); }
 
-.pgrid { display: grid; border-top: 1px solid var(--rule); }
-.pgrid-3 { grid-template-columns: repeat(3,1fr); }
-.pgrid-2 { grid-template-columns: repeat(2,1fr); max-width: 800px; }
+/* Pricing grids — mobile: 1col, tablet: 2col, desktop: 3col */
+.pgrid { display: grid; border-top: 1px solid var(--rule); grid-template-columns: 1fr; }
+@media (min-width: 640px) { .pgrid-3 { grid-template-columns: repeat(2,1fr); } }
+@media (min-width: 1024px) { .pgrid-3 { grid-template-columns: repeat(3,1fr); } }
+.pgrid-2 { grid-template-columns: 1fr; }
+@media (min-width: 640px) { .pgrid-2 { grid-template-columns: repeat(2,1fr); max-width: 800px; } }
 </style>

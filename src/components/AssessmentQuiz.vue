@@ -116,7 +116,7 @@ function restart() {
 .qopt {
   font-family: var(--sans);
   font-size: 13px; font-weight: 300; color: var(--sl);
-  padding: 13px 16px;
+  padding: 14px 16px; min-height: 44px;
   border: 1px solid var(--rule); background: var(--w);
   text-align: left; cursor: pointer;
   transition: all .2s; width: 100%;
